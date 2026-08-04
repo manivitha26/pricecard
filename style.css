@@ -1,114 +1,371 @@
 /* ===========================
-   Google Font
+   GOOGLE FONT & RESET
 =========================== */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    scroll-behavior: smooth;
 }
 
-body{
-    background:#eef2f7;
-    padding:40px 20px;
-}
-
-/* ===========================
-   Resume Container
-=========================== */
-
-.resume{
-
-    max-width:900px;
-    margin:auto;
-    background:#fff;
-
-    border-radius:12px;
-
-    overflow:hidden;
-
-    box-shadow:0 10px 30px rgba(0,0,0,.12);
-
+body {
+    background: #f4f7fc;
+    color: #333;
+    line-height: 1.6;
 }
 
 /* ===========================
-   Header
+   NAVBAR
 =========================== */
 
-.header{
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
 
-    background:#2563eb;
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background: linear-gradient(90deg, #0f172a, #2563eb);
+    box-shadow: 0 3px 10px rgba(0,0,0,.2);
+}
 
-    color:#fff;
+.logo {
+    color: white;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
 
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    transition: .3s;
+}
+
+.nav-links li a:hover {
+    color: #ffd700;
+}
+
+.menu-btn {
+    display: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* ===========================
+   HERO SECTION
+=========================== */
+
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content {
+    width: 85%;
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 22px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn,
+.btn-outline {
+    padding: 14px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: .4s;
+    font-weight: 600;
+}
+
+.btn {
+    background: #2563eb;
+    color: white;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-5px);
+}
+
+.btn-outline {
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: #2563eb;
+}
+
+/* ===========================
+   GENERAL SECTION
+=========================== */
+
+section {
+    padding: 90px 8%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.container h2 {
+    text-align: center;
+    font-size: 42px;
+    color: #1d4ed8;
+    margin-bottom: 20px;
+}
+
+.container > p {
+    text-align: center;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+/* ===========================
+   CARDS
+=========================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+}
+
+.card i {
+    font-size: 50px;
+    color: #2563eb;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+/* ===========================
+   STATISTICS
+=========================== */
+
+.stats{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:80px 8%;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
     text-align:center;
+}
 
-    padding:40px 30px;
+.stats-grid h2{
+    font-size:48px;
+    margin-bottom:10px;
+    color:#fff;
+}
+
+.stats-grid p{
+    font-size:18px;
+    color:#f1f5f9;
+}
+
+/* ===========================
+   TEAM
+=========================== */
+
+#team{
+    background:#f8fafc;
+}
+
+#team .card img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+    border:5px solid #2563eb;
+}
+
+/* ===========================
+   TESTIMONIALS
+=========================== */
+
+#testimonials{
+    background:#eef4ff;
+}
+
+#testimonials .card i{
+    font-size:40px;
+    color:#2563eb;
+    margin-bottom:20px;
+}
+
+#testimonials h4{
+    margin-top:20px;
+    color:#2563eb;
+}
+
+/* ===========================
+   CONTACT
+=========================== */
+
+.contact-form{
+    max-width:700px;
+    margin:40px auto 0;
+}
+
+.contact-form input,
+.contact-form textarea{
+
+    width:100%;
+    padding:16px;
+    margin-bottom:20px;
+
+    border:1px solid #ddd;
+    border-radius:10px;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:.3s;
 
 }
 
-.profile{
+.contact-form input:focus,
+.contact-form textarea:focus{
 
-    width:170px;
+    border-color:#2563eb;
 
-    height:170px;
+    box-shadow:0 0 8px rgba(37,99,235,.3);
 
-    border-radius:50%;
+}
 
-    object-fit:cover;
+.contact-form button{
 
-    border:6px solid #fff;
+    border:none;
+    cursor:pointer;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+
+    background:#0f172a;
+
+    color:white;
+
+    padding:60px 8% 20px;
+
+}
+
+.footer-content{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:40px;
+
+}
+
+.footer-content h3{
 
     margin-bottom:20px;
 
 }
 
-.header h1{
+.footer-content p{
 
-    font-size:34px;
-
-    font-weight:700;
+    color:#cbd5e1;
 
 }
 
-.header h2{
+.footer-content a{
 
-    margin-top:10px;
+    display:block;
 
-    font-size:20px;
+    color:#cbd5e1;
 
-    font-weight:400;
+    text-decoration:none;
 
-}
+    margin:10px 0;
 
-.contact{
-
-    margin-top:25px;
-
-    display:flex;
-
-    justify-content:center;
-
-    flex-wrap:wrap;
-
-    gap:25px;
-
-    font-size:15px;
+    transition:.3s;
 
 }
 
-.contact span{
+.footer-content a:hover{
 
-    display:flex;
-
-    align-items:center;
-
-    gap:8px;
+    color:white;
 
 }
 
 .social{
+
+    display:flex;
+
+    gap:15px;
 
     margin-top:20px;
 
@@ -116,13 +373,21 @@ body{
 
 .social a{
 
+    width:45px;
+
+    height:45px;
+
+    background:#2563eb;
+
     color:white;
 
-    text-decoration:none;
+    border-radius:50%;
 
-    margin:0 15px;
+    display:flex;
 
-    font-size:18px;
+    align-items:center;
+
+    justify-content:center;
 
     transition:.3s;
 
@@ -130,119 +395,69 @@ body{
 
 .social a:hover{
 
-    color:#dbeafe;
-
-}
-
-/* ===========================
-   Sections
-=========================== */
-
-section{
-
-    padding:30px 40px;
-
-}
-
-section h3{
+    background:white;
 
     color:#2563eb;
 
-    font-size:24px;
+}
 
-    margin-bottom:20px;
+footer hr{
 
-    border-bottom:2px solid #2563eb;
+    margin:40px 0 20px;
 
-    padding-bottom:8px;
+    border:none;
+
+    height:1px;
+
+    background:#334155;
 
 }
 
-section p{
+footer .copyright{
 
-    color:#444;
+    text-align:center;
 
-    line-height:1.8;
-
-}
-
-/* ===========================
-   Cards
-=========================== */
-
-.card{
-
-    background:#f8fafc;
-
-    border-left:5px solid #2563eb;
-
-    padding:20px;
-
-    border-radius:8px;
-
-    margin-top:20px;
-
-}
-
-.card h4{
-
-    color:#111827;
-
-    margin-bottom:10px;
-
-}
-
-.card p{
-
-    margin-bottom:8px;
-
-}
-
-.card ul{
-
-    margin-left:20px;
-
-}
-
-.card li{
-
-    margin:10px 0;
-
-    color:#444;
+    color:#cbd5e1;
 
 }
 
 /* ===========================
-   Skills
+   SCROLL TO TOP
 =========================== */
 
-.skills{
+#topBtn{
 
-    display:flex;
+    position:fixed;
 
-    flex-wrap:wrap;
+    right:25px;
 
-    gap:15px;
+    bottom:25px;
 
-}
+    width:50px;
 
-.skills span{
+    height:50px;
+
+    border:none;
+
+    border-radius:50%;
 
     background:#2563eb;
 
     color:white;
 
-    padding:10px 18px;
+    cursor:pointer;
 
-    border-radius:25px;
+    display:none;
 
-    font-size:15px;
+    font-size:20px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
 
     transition:.3s;
 
 }
 
-.skills span:hover{
+#topBtn:hover{
 
     background:#1d4ed8;
 
@@ -251,104 +466,114 @@ section p{
 }
 
 /* ===========================
-   Lists
+   ANIMATIONS
 =========================== */
 
-.list{
+.card{
 
-    margin-left:20px;
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:all .7s ease;
 
 }
 
-.list li{
+.card.show{
 
-    margin:12px 0;
+    opacity:1;
 
-    color:#444;
+    transform:translateY(0);
 
 }
 
 /* ===========================
-   Footer
-=========================== */
-
-footer{
-
-    background:#1e293b;
-
-    color:white;
-
-    text-align:center;
-
-    padding:20px;
-
-    font-size:15px;
-
-}
-
-/* ===========================
-   Responsive
+   RESPONSIVE
 =========================== */
 
 @media(max-width:768px){
 
-.header{
+.navbar{
 
-    padding:30px 20px;
-
-}
-
-.profile{
-
-    width:130px;
-
-    height:130px;
+    padding:18px 6%;
 
 }
 
-.header h1{
+.menu-btn{
 
-    font-size:28px;
+    display:block;
 
 }
 
-.header h2{
+.nav-links{
+
+    position:absolute;
+
+    top:75px;
+
+    left:-100%;
+
+    width:100%;
+
+    background:#0f172a;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:30px 0;
+
+    transition:.4s;
+
+    gap:20px;
+
+}
+
+.nav-links.active{
+
+    left:0;
+
+}
+
+.hero h1{
+
+    font-size:38px;
+
+}
+
+.hero p{
 
     font-size:18px;
 
 }
 
-.contact{
+.hero-buttons{
 
     flex-direction:column;
 
-    gap:12px;
+}
+
+.container h2{
+
+    font-size:32px;
 
 }
 
-.social a{
+.stats-grid h2{
 
-    display:inline-block;
-
-    margin:8px;
+    font-size:36px;
 
 }
 
-section{
+.footer-content{
 
-    padding:25px;
+    text-align:center;
 
 }
 
-.skills{
+.social{
 
     justify-content:center;
-
-}
-
-.skills span{
-
-    font-size:14px;
 
 }
 

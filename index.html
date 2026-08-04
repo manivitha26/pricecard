@@ -1,111 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Website</title>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
 
-<title>Resume | Machana Manivitha Mahalaxmi</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
-
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-<div class="resume">
+    <!-- ================= NAVBAR ================= -->
 
-    <!-- Header -->
+    <header>
 
-    <div class="header">
+        <nav class="navbar">
 
-        <h1>Machana Manivitha Mahalaxmi</h1>
+            <div class="logo">
+                TechNova
+            </div>
 
-        <h2>Frontend Developer | AI & DS Student</h2>
+            <ul class="nav-links" id="navLinks">
 
-        <div class="contact">
+                <li><a href="#home">Home</a></li>
 
-            <span>
-                <i class="fa-solid fa-phone"></i>
-                +91 9346091196
-            </span>
+                <li><a href="#about">About</a></li>
 
-            <span>
-                <i class="fa-solid fa-envelope"></i>
-                machanamanivitha@gmail.com
-            </span>
+                <li><a href="#services">Services</a></li>
 
-            <span>
-                <i class="fa-solid fa-location-dot"></i>
-                Hyderabad, Telangana
-            </span>
+                <li><a href="#portfolio">Portfolio</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+            <div class="menu-btn" id="menuBtn">
+
+                <i class="fas fa-bars"></i>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>Build Modern Responsive Websites</h1>
+
+            <p>
+                We create fast, responsive and professional websites
+                using HTML, CSS and JavaScript.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#services" class="btn">Our Services</a>
+
+                <a href="#contact" class="btn-outline">Contact Us</a>
+
+            </div>
 
         </div>
-
-        <div class="social">
-
-            <a href="https://www.linkedin.com/in/machana-manivitha-mahalaxmi-217678399/" target="_blank">
-
-                <i class="fab fa-linkedin"></i>
-
-                LinkedIn
-
-            </a>
-
-            <a href="https://github.com/manivitha26/" target="_blank">
-
-                <i class="fab fa-github"></i>
-
-                GitHub
-
-            </a>
-
-        </div>
-
-    </div>
-
-    <!-- Professional Summary -->
-
-    <section>
-
-        <h3>Professional Summary</h3>
-
-        <p>
-
-            Motivated and detail-oriented B.Tech Artificial Intelligence and Data Science student with a strong foundation in frontend development.
-
-            Skilled in HTML, CSS, JavaScript, React, Node.js, Python, Git & GitHub, Tailwind CSS and responsive web design.
-
-            Passionate about building modern web applications, solving real-world problems, and continuously learning new technologies.
-
-        </p>
 
     </section>
 
-    <!-- Education -->
+    <!-- ================= ABOUT ================= -->
 
-    <section>
+    <section id="about">
 
-        <h3>Education</h3>
+        <div class="container">
 
-        <div class="card">
-
-            <h4>B.Tech – Artificial Intelligence & Data Science</h4>
+            <h2>About Us</h2>
 
             <p>
 
-                Swami Vivekananda Institute of Technology
-
-            </p>
-
-            <p>
-
-                Expected Graduation : 2027
+                We specialize in creating elegant, responsive,
+                user-friendly websites that deliver excellent
+                user experiences across all devices.
 
             </p>
 
@@ -113,113 +97,126 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
     </section>
 
-    <!-- Skills -->
+    <!-- ================= SERVICES ================= -->
 
-    <section>
+    <section id="services">
 
-        <h3>Skills</h3>
+        <div class="container">
 
-        <div class="skills">
+            <h2>Our Services</h2>
 
-            <span>HTML5</span>
+            <div class="cards">
 
-            <span>CSS3</span>
+                <div class="card">
 
-            <span>JavaScript</span>
+                    <i class="fas fa-laptop-code"></i>
 
-            <span>React</span>
+                    <h3>Web Development</h3>
 
-            <span>Node.js</span>
+                    <p>
 
-            <span>Python</span>
+                        Modern responsive websites using
+                        HTML, CSS & JavaScript.
 
-            <span>Git & GitHub</span>
+                    </p>
 
-            <span>Tailwind CSS</span>
+                </div>
 
-            <span>Responsive Design</span>
+                <div class="card">
 
-        </div>
+                    <i class="fas fa-mobile-alt"></i>
 
-    </section>
+                    <h3>Responsive Design</h3>
 
-    <!-- Projects -->
+                    <p>
 
-    <section>
+                        Mobile-friendly layouts for
+                        every screen size.
 
-        <h3>Projects</h3>
+                    </p>
 
-        <div class="card">
+                </div>
 
-            <h4>Portfolio Website</h4>
+                <div class="card">
 
-            <ul>
+                    <i class="fas fa-paint-brush"></i>
 
-                <li>Developed a responsive personal portfolio using HTML, CSS and JavaScript.</li>
+                    <h3>UI Design</h3>
 
-                <li>Designed a clean, modern and mobile-friendly interface.</li>
+                    <p>
 
-            </ul>
+                        Clean, modern and attractive
+                        user interfaces.
 
-        </div>
+                    </p>
 
-        <div class="card">
+                </div>
 
-            <h4>Online Payment Fraud Detection</h4>
-
-            <ul>
-
-                <li>Built a machine learning model to detect fraudulent online payment transactions.</li>
-
-                <li>Used Python and Machine Learning algorithms for fraud prediction.</li>
-
-            </ul>
+            </div>
 
         </div>
 
     </section>
 
-    <!-- Certifications -->
+    <!-- ================= PORTFOLIO ================= -->
 
-    <section>
+    <section id="portfolio">
 
-        <h3>Certifications</h3>
+        <div class="container">
 
-        <ul class="list">
+            <h2>Portfolio</h2>
 
-            <li>IBM SkillsBuild</li>
+            <div class="cards">
 
-            <li>Infosys Springboard</li>
+                <div class="card">
+                    <h3>Portfolio Website</h3>
+                    <p>Responsive portfolio built with HTML, CSS & JavaScript.</p>
+                </div>
 
-        </ul>
+                <div class="card">
+                    <h3>Business Website</h3>
+                    <p>Professional landing page with responsive design.</p>
+                </div>
+
+                <div class="card">
+                    <h3>E-Commerce UI</h3>
+                    <p>Modern shopping interface with clean layouts.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact">
+
+        <div class="container">
+
+            <h2>Contact Us</h2>
+
+            <p><i class="fas fa-envelope"></i> info@technova.com</p>
+
+            <p><i class="fas fa-phone"></i> +91 9876543210</p>
+
+            <p><i class="fas fa-location-dot"></i> Hyderabad, India</p>
+
+        </div>
 
     </section>
 
-    <!-- Languages -->
-
-    <section>
-
-        <h3>Languages</h3>
-
-        <ul class="list">
-
-            <li>English</li>
-
-            <li>Telugu</li>
-
-            <li>Hindi</li>
-
-        </ul>
-
-    </section>
+    <!-- ================= FOOTER ================= -->
 
     <footer>
 
-        © 2026 Machana Manivitha Mahalaxmi
+        <p>© 2026 TechNova. All Rights Reserved.</p>
 
     </footer>
 
-</div>
+    <script src="script.js"></script>
 
 </body>
+
 </html>
