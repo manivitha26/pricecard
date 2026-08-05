@@ -2,220 +2,546 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Responsive Website</title>
+
+    <title>TechNova | Login & Signup</title>
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome -->
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 </head>
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
+<!-- Animated Background -->
 
-    <header>
+<div class="background">
 
-        <nav class="navbar">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
 
-            <div class="logo">
-                TechNova
-            </div>
+</div>
 
-            <ul class="nav-links" id="navLinks">
+<!-- Main Container -->
 
-                <li><a href="#home">Home</a></li>
+<div class="container">
 
-                <li><a href="#about">About</a></li>
+<!-- ================= LEFT PANEL ================= -->
 
-                <li><a href="#services">Services</a></li>
+<div class="left-panel">
 
-                <li><a href="#portfolio">Portfolio</a></li>
+<div class="company-logo">
 
-                <li><a href="#contact">Contact</a></li>
+<div class="logo-circle">
 
-            </ul>
+<i class="fas fa-building"></i>
 
-            <div class="menu-btn" id="menuBtn">
+</div>
 
-                <i class="fas fa-bars"></i>
+<div>
 
-            </div>
+<h1>TechNova</h1>
 
-        </nav>
+<p class="tagline">
 
-    </header>
+Innovate • Build • Grow
 
-    <!-- ================= HERO ================= -->
+</p>
 
-    <section class="hero" id="home">
+</div>
 
-        <div class="hero-content">
+</div>
 
-            <h1>Build Modern Responsive Websites</h1>
+<h2>
 
-            <p>
-                We create fast, responsive and professional websites
-                using HTML, CSS and JavaScript.
-            </p>
+Empowering Digital Innovation
 
-            <div class="hero-buttons">
+</h2>
 
-                <a href="#services" class="btn">Our Services</a>
+<p class="company-text">
 
-                <a href="#contact" class="btn-outline">Contact Us</a>
+TechNova is a next-generation technology company delivering
+world-class software solutions, cloud services,
+artificial intelligence, and cybersecurity products.
+
+We help startups, enterprises, and organizations
+build secure, scalable, and modern digital experiences.
+
+</p>
+
+<div class="company-services">
+
+<div class="service-card">
+
+<i class="fas fa-code"></i>
+
+<div>
+
+<h3>Software Development</h3>
+
+<p>
+
+Modern Web & Mobile Applications
+
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card">
+
+<i class="fas fa-brain"></i>
+
+<div>
+
+<h3>Artificial Intelligence</h3>
+
+<p>
+
+Machine Learning & Automation
+
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card">
+
+<i class="fas fa-cloud"></i>
+
+<div>
+
+<h3>Cloud Solutions</h3>
+
+<p>
+
+AWS • Azure • Google Cloud
+
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card">
+
+<i class="fas fa-shield-alt"></i>
+
+<div>
+
+<h3>Cyber Security</h3>
+
+<p>
+
+Secure & Reliable Systems
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="statistics">
+
+<div>
+
+<h2>15K+</h2>
+
+<span>Clients</span>
+
+</div>
+
+<div>
+
+<h2>120+</h2>
+
+<span>Countries</span>
+
+</div>
+
+<div>
+
+<h2>99%</h2>
+
+<span>Satisfaction</span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= RIGHT PANEL ================= -->
+
+<div class="right-panel">
+
+<div class="theme-toggle">
+
+<i class="fas fa-moon" id="themeBtn"></i>
+
+</div>
+
+<div class="tabs">
+
+<button class="tab active" id="loginTab">
+
+Login
+
+</button>
+
+<button class="tab" id="signupTab">
+
+Sign Up
+
+</button>
+
+</div>
+
+<!-- ================= LOGIN FORM ================= -->
+
+<form id="loginForm" class="form active">
+
+<h2>
+
+Welcome Back 👋
+
+</h2>
+
+<p>
+
+Sign in to continue your journey with TechNova
+
+</p>
+
+<div class="input-box">
+
+<input
+type="email"
+id="loginEmail"
+required>
+
+<label>Email Address</label>
+
+<i class="fas fa-envelope"></i>
+
+</div>
+
+<div class="input-box">
+
+<input
+type="password"
+id="loginPassword"
+required>
+
+<label>Password</label>
+
+<span class="showPassword">
+
+<i class="fas fa-eye"></i>
+
+</span>
+
+</div>
+
+<div class="options">
+
+<label>
+
+<input type="checkbox">
+
+Remember Me
+
+</label>
+
+<a href="#">
+
+Forgot Password?
+
+</a>
+
+</div>
+
+<button
+class="btn"
+type="submit">
+
+Login
+
+</button>
+
+<div class="divider">
+
+OR
+
+</div>
+
+<div class="social-buttons">
+
+<button type="button">
+
+<i class="fab fa-google"></i>
+
+Continue with Google
+
+</button>
+
+<button type="button">
+
+<i class="fab fa-github"></i>
+
+Continue with GitHub
+
+</button>
+
+<button type="button">
+
+<i class="fab fa-facebook-f"></i>
+
+Continue with Facebook
+
+</button>
+
+</div>
+
+</form>
+<!-- ================= SIGNUP FORM ================= -->
+
+<form id="signupForm" class="form">
+
+    <h2>Create Your Account 🚀</h2>
+
+    <p>
+        Join TechNova and start building your future today.
+    </p>
+
+    <div class="input-box">
+
+        <input
+        type="text"
+        id="name"
+        required>
+
+        <label>Full Name</label>
+
+        <i class="fas fa-user"></i>
+
+    </div>
+
+    <div class="input-box">
+
+        <input
+        type="email"
+        id="email"
+        required>
+
+        <label>Email Address</label>
+
+        <i class="fas fa-envelope"></i>
+
+    </div>
+
+    <div class="input-box">
+
+        <input
+        type="password"
+        id="password"
+        required>
+
+        <label>Password</label>
+
+        <span class="showPassword">
+
+            <i class="fas fa-eye"></i>
+
+        </span>
+
+    </div>
+
+    <!-- Password Strength -->
+
+    <div class="strength-box">
+
+        <div class="strength-text">
+
+            Password Strength
+
+        </div>
+
+        <div class="strength">
+
+            <div
+            class="bar"
+            id="strengthBar">
 
             </div>
 
         </div>
 
-    </section>
+    </div>
 
-    <!-- ================= ABOUT ================= -->
+    <div class="input-box">
 
-    <section id="about">
+        <input
+        type="password"
+        id="confirmPassword"
+        required>
 
-        <div class="container">
+        <label>Confirm Password</label>
 
-            <h2>About Us</h2>
+        <i class="fas fa-lock"></i>
 
-            <p>
+    </div>
 
-                We specialize in creating elegant, responsive,
-                user-friendly websites that deliver excellent
-                user experiences across all devices.
+    <label class="terms">
 
-            </p>
+        <input
+        type="checkbox"
+        required>
 
-        </div>
+        I agree to the
+        <a href="#">Terms & Conditions</a>
 
-    </section>
+    </label>
 
-    <!-- ================= SERVICES ================= -->
+    <button
+    class="btn"
+    type="submit">
 
-    <section id="services">
+        Create Account
 
-        <div class="container">
+    </button>
 
-            <h2>Our Services</h2>
+    <div class="divider">
 
-            <div class="cards">
+        OR
 
-                <div class="card">
+    </div>
 
-                    <i class="fas fa-laptop-code"></i>
+    <div class="social-buttons">
 
-                    <h3>Web Development</h3>
+        <button type="button">
 
-                    <p>
+            <i class="fab fa-google"></i>
 
-                        Modern responsive websites using
-                        HTML, CSS & JavaScript.
+            Continue with Google
 
-                    </p>
+        </button>
 
-                </div>
+        <button type="button">
 
-                <div class="card">
+            <i class="fab fa-github"></i>
 
-                    <i class="fas fa-mobile-alt"></i>
+            Continue with GitHub
 
-                    <h3>Responsive Design</h3>
+        </button>
 
-                    <p>
+        <button type="button">
 
-                        Mobile-friendly layouts for
-                        every screen size.
+            <i class="fab fa-facebook-f"></i>
 
-                    </p>
+            Continue with Facebook
 
-                </div>
+        </button>
 
-                <div class="card">
+    </div>
 
-                    <i class="fas fa-paint-brush"></i>
+</form>
 
-                    <h3>UI Design</h3>
+</div>
 
-                    <p>
+</div>
 
-                        Clean, modern and attractive
-                        user interfaces.
+<!-- ================= LOADER ================= -->
 
-                    </p>
+<div
+class="loader"
+id="loader">
 
-                </div>
+<div class="spinner"></div>
 
-            </div>
+<p>
 
-        </div>
+Please wait...
 
-    </section>
+</p>
 
-    <!-- ================= PORTFOLIO ================= -->
+</div>
 
-    <section id="portfolio">
+<!-- ================= TOAST ================= -->
 
-        <div class="container">
+<div
+class="toast"
+id="toast">
 
-            <h2>Portfolio</h2>
+✔ Success
 
-            <div class="cards">
+</div>
 
-                <div class="card">
-                    <h3>Portfolio Website</h3>
-                    <p>Responsive portfolio built with HTML, CSS & JavaScript.</p>
-                </div>
+<!-- ================= FOOTER ================= -->
 
-                <div class="card">
-                    <h3>Business Website</h3>
-                    <p>Professional landing page with responsive design.</p>
-                </div>
+<footer>
 
-                <div class="card">
-                    <h3>E-Commerce UI</h3>
-                    <p>Modern shopping interface with clean layouts.</p>
-                </div>
+<div class="footer-content">
 
-            </div>
+<div>
 
-        </div>
+<strong>TechNova</strong>
 
-    </section>
+</div>
 
-    <!-- ================= CONTACT ================= -->
+<div>
 
-    <section id="contact">
+<a href="#">
 
-        <div class="container">
+Privacy Policy
 
-            <h2>Contact Us</h2>
+</a>
 
-            <p><i class="fas fa-envelope"></i> info@technova.com</p>
+|
 
-            <p><i class="fas fa-phone"></i> +91 9876543210</p>
+<a href="#">
 
-            <p><i class="fas fa-location-dot"></i> Hyderabad, India</p>
+Terms of Service
 
-        </div>
+</a>
 
-    </section>
+|
 
-    <!-- ================= FOOTER ================= -->
+<a href="#">
 
-    <footer>
+Support
 
-        <p>© 2026 TechNova. All Rights Reserved.</p>
+</a>
 
-    </footer>
+</div>
 
-    <script src="script.js"></script>
+</div>
+
+<p>
+
+© 2026 TechNova Technologies.
+All Rights Reserved.
+
+</p>
+
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 
