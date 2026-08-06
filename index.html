@@ -2,544 +2,83 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>TechNova | Login & Signup</title>
+    <title>Rock Paper Scissors</title>
 
     <link rel="stylesheet" href="style.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
 </head>
 
 <body>
 
-<!-- Animated Background -->
-
-<div class="background">
-
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-
-</div>
-
-<!-- Main Container -->
-
 <div class="container">
 
-<!-- ================= LEFT PANEL ================= -->
+    <h1>🎮 Rock Paper Scissors</h1>
 
-<div class="left-panel">
+    <p>Choose your move and play against the computer.</p>
 
-<div class="company-logo">
+    <div class="scoreboard">
 
-<div class="logo-circle">
-
-<i class="fas fa-building"></i>
-
-</div>
-
-<div>
-
-<h1>TechNova</h1>
-
-<p class="tagline">
-
-Innovate • Build • Grow
-
-</p>
-
-</div>
-
-</div>
-
-<h2>
-
-Empowering Digital Innovation
-
-</h2>
-
-<p class="company-text">
-
-TechNova is a next-generation technology company delivering
-world-class software solutions, cloud services,
-artificial intelligence, and cybersecurity products.
-
-We help startups, enterprises, and organizations
-build secure, scalable, and modern digital experiences.
-
-</p>
-
-<div class="company-services">
-
-<div class="service-card">
-
-<i class="fas fa-code"></i>
-
-<div>
-
-<h3>Software Development</h3>
-
-<p>
-
-Modern Web & Mobile Applications
-
-</p>
-
-</div>
-
-</div>
-
-<div class="service-card">
-
-<i class="fas fa-brain"></i>
-
-<div>
-
-<h3>Artificial Intelligence</h3>
-
-<p>
-
-Machine Learning & Automation
-
-</p>
-
-</div>
-
-</div>
-
-<div class="service-card">
-
-<i class="fas fa-cloud"></i>
-
-<div>
-
-<h3>Cloud Solutions</h3>
-
-<p>
-
-AWS • Azure • Google Cloud
-
-</p>
-
-</div>
-
-</div>
-
-<div class="service-card">
-
-<i class="fas fa-shield-alt"></i>
-
-<div>
-
-<h3>Cyber Security</h3>
-
-<p>
-
-Secure & Reliable Systems
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="statistics">
-
-<div>
-
-<h2>15K+</h2>
-
-<span>Clients</span>
-
-</div>
-
-<div>
-
-<h2>120+</h2>
-
-<span>Countries</span>
-
-</div>
-
-<div>
-
-<h2>99%</h2>
-
-<span>Satisfaction</span>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- ================= RIGHT PANEL ================= -->
-
-<div class="right-panel">
-
-<div class="theme-toggle">
-
-<i class="fas fa-moon" id="themeBtn"></i>
-
-</div>
-
-<div class="tabs">
-
-<button class="tab active" id="loginTab">
-
-Login
-
-</button>
-
-<button class="tab" id="signupTab">
-
-Sign Up
-
-</button>
-
-</div>
-
-<!-- ================= LOGIN FORM ================= -->
-
-<form id="loginForm" class="form active">
-
-<h2>
-
-Welcome Back 👋
-
-</h2>
-
-<p>
-
-Sign in to continue your journey with TechNova
-
-</p>
-
-<div class="input-box">
-
-<input
-type="email"
-id="loginEmail"
-required>
-
-<label>Email Address</label>
-
-<i class="fas fa-envelope"></i>
-
-</div>
-
-<div class="input-box">
-
-<input
-type="password"
-id="loginPassword"
-required>
-
-<label>Password</label>
-
-<span class="showPassword">
-
-<i class="fas fa-eye"></i>
-
-</span>
-
-</div>
-
-<div class="options">
-
-<label>
-
-<input type="checkbox">
-
-Remember Me
-
-</label>
-
-<a href="#">
-
-Forgot Password?
-
-</a>
-
-</div>
-
-<button
-class="btn"
-type="submit">
-
-Login
-
-</button>
-
-<div class="divider">
-
-OR
-
-</div>
-
-<div class="social-buttons">
-
-<button type="button">
-
-<i class="fab fa-google"></i>
-
-Continue with Google
-
-</button>
-
-<button type="button">
-
-<i class="fab fa-github"></i>
-
-Continue with GitHub
-
-</button>
-
-<button type="button">
-
-<i class="fab fa-facebook-f"></i>
-
-Continue with Facebook
-
-</button>
-
-</div>
-
-</form>
-<!-- ================= SIGNUP FORM ================= -->
-
-<form id="signupForm" class="form">
-
-    <h2>Create Your Account 🚀</h2>
-
-    <p>
-        Join TechNova and start building your future today.
-    </p>
-
-    <div class="input-box">
-
-        <input
-        type="text"
-        id="name"
-        required>
-
-        <label>Full Name</label>
-
-        <i class="fas fa-user"></i>
-
-    </div>
-
-    <div class="input-box">
-
-        <input
-        type="email"
-        id="email"
-        required>
-
-        <label>Email Address</label>
-
-        <i class="fas fa-envelope"></i>
-
-    </div>
-
-    <div class="input-box">
-
-        <input
-        type="password"
-        id="password"
-        required>
-
-        <label>Password</label>
-
-        <span class="showPassword">
-
-            <i class="fas fa-eye"></i>
-
-        </span>
-
-    </div>
-
-    <!-- Password Strength -->
-
-    <div class="strength-box">
-
-        <div class="strength-text">
-
-            Password Strength
-
+        <div class="score">
+            <h2>You</h2>
+            <span id="playerScore">0</span>
         </div>
 
-        <div class="strength">
-
-            <div
-            class="bar"
-            id="strengthBar">
-
-            </div>
-
+        <div class="score">
+            <h2>Computer</h2>
+            <span id="computerScore">0</span>
         </div>
 
     </div>
 
-    <div class="input-box">
+    <div class="choices">
 
-        <input
-        type="password"
-        id="confirmPassword"
-        required>
+        <button class="choice" data-choice="rock">
+            ✊
+            <p>Rock</p>
+        </button>
 
-        <label>Confirm Password</label>
+        <button class="choice" data-choice="paper">
+            ✋
+            <p>Paper</p>
+        </button>
 
-        <i class="fas fa-lock"></i>
+        <button class="choice" data-choice="scissors">
+            ✌️
+            <p>Scissors</p>
+        </button>
 
     </div>
 
-    <label class="terms">
+    <div class="result">
 
-        <input
-        type="checkbox"
-        required>
+        <h2 id="message">
+            Make Your Choice
+        </h2>
 
-        I agree to the
-        <a href="#">Terms & Conditions</a>
+        <p>
 
-    </label>
+            You :
+            <span id="userChoice">❔</span>
 
-    <button
-    class="btn"
-    type="submit">
+            &nbsp;&nbsp;&nbsp;
 
-        Create Account
+            Computer :
+            <span id="computerChoice">❔</span>
 
+        </p>
+
+    </div>
+
+    <button id="reset">
+        Reset Game
     </button>
 
-    <div class="divider">
-
-        OR
-
-    </div>
-
-    <div class="social-buttons">
-
-        <button type="button">
-
-            <i class="fab fa-google"></i>
-
-            Continue with Google
-
-        </button>
-
-        <button type="button">
-
-            <i class="fab fa-github"></i>
-
-            Continue with GitHub
-
-        </button>
-
-        <button type="button">
-
-            <i class="fab fa-facebook-f"></i>
-
-            Continue with Facebook
-
-        </button>
-
-    </div>
-
-</form>
-
 </div>
-
-</div>
-
-<!-- ================= LOADER ================= -->
-
-<div
-class="loader"
-id="loader">
-
-<div class="spinner"></div>
-
-<p>
-
-Please wait...
-
-</p>
-
-</div>
-
-<!-- ================= TOAST ================= -->
-
-<div
-class="toast"
-id="toast">
-
-✔ Success
-
-</div>
-
-<!-- ================= FOOTER ================= -->
-
-<footer>
-
-<div class="footer-content">
-
-<div>
-
-<strong>TechNova</strong>
-
-</div>
-
-<div>
-
-<a href="#">
-
-Privacy Policy
-
-</a>
-
-|
-
-<a href="#">
-
-Terms of Service
-
-</a>
-
-|
-
-<a href="#">
-
-Support
-
-</a>
-
-</div>
-
-</div>
-
-<p>
-
-© 2026 TechNova Technologies.
-All Rights Reserved.
-
-</p>
-
-</footer>
 
 <script src="script.js"></script>
 
