@@ -1,87 +1,711 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paper Scissors</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPulse | Smart Waste Intelligence</title>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-base: #0b0f17;
+      --bg-surface: rgba(22, 30, 46, 0.7);
+      --bg-surface-hover: rgba(30, 41, 59, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(0, 242, 254, 0.3);
+      
+      --accent-cyan: #00f2fe;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-purple: #8b5cf6;
 
-    <link rel="stylesheet" href="style.css">
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+      --sidebar-width: 240px;
+    }
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.05) 0%, transparent 40%);
+    }
+
+    /* Glassmorphism Common */
+    .glass {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    /* Sidebar Navigation */
+    aside {
+      width: var(--sidebar-width);
+      background: rgba(11, 15, 23, 0.9);
+      border-right: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2.5rem;
+      padding-left: 0.5rem;
+    }
+
+    .brand i {
+      color: var(--accent-cyan);
+      filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.6));
+    }
+
+    aside nav ul { list-style: none; }
+    aside nav li { margin-bottom: 0.5rem; }
+
+    aside nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    aside nav a:hover, aside nav a.active {
+      background: rgba(0, 242, 254, 0.1);
+      color: var(--accent-cyan);
+      border: 1px solid var(--border-accent);
+    }
+
+    /* Main Section */
+    main {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 2rem;
+      width: calc(100% - var(--sidebar-width));
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-green);
+      padding: 0.4rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-green);
+      animation: pulse 1.8s infinite;
+    }
+
+    /* Top Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      padding: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--border-accent), transparent);
+    }
+
+    .stat-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stat-icon {
+      font-size: 1.25rem;
+      padding: 0.6rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Content Layout */
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .chart-box {
+      padding: 1.5rem;
+      height: 340px;
+    }
+
+    /* Terminal Console Style */
+    .terminal-box {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      height: 340px;
+    }
+
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .terminal-body {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #38edf8;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .log-line {
+      line-height: 1.4;
+      word-break: break-all;
+    }
+
+    .log-time { color: var(--text-muted); }
+    .log-warn { color: var(--accent-amber); }
+    .log-danger { color: var(--accent-red); }
+
+    /* Live Telemetry Bins Grid */
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .filter-select {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      outline: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .bins-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .bin-card {
+      padding: 1.25rem;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .bin-card:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .bin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .bin-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .bin-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 0.6rem 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease, background-color 0.6s ease;
+    }
+
+    .bin-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .action-btn {
+      background: rgba(0, 242, 254, 0.1);
+      color: var(--accent-cyan);
+      border: 1px solid var(--border-accent);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: transparent;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-box {
+      width: 90%;
+      max-width: 400px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    @media (max-width: 1024px) {
+      .dashboard-layout { grid-template-columns: 1fr; }
+      .terminal-box { height: 250px; }
+    }
+
+    @media (max-width: 768px) {
+      aside { width: 70px; padding: 1rem 0.5rem; }
+      aside .brand span, aside nav a span { display: none; }
+      main { margin-left: 70px; width: calc(100% - 70px); padding: 1rem; }
+    }
+  </style>
 </head>
-
 <body>
 
-<div class="container">
+  <!-- Sidebar Nav -->
+  <aside>
+    <div class="brand">
+      <i class="fa-solid fa-atom"></i>
+      <span>EcoPulse</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#" class="active"><i class="fa-solid fa-chart-network"></i> <span>Telemetry</span></a></li>
+        <li><a href="#"><i class="fa-solid fa-dumpster-fire"></i> <span>Bins Grid</span></a></li>
+        <li><a href="#"><i class="fa-solid fa-route"></i> <span>Routes</span></a></li>
+        <li><a href="#"><i class="fa-solid fa-microchip"></i> <span>Sensors</span></a></li>
+      </ul>
+    </nav>
+  </aside>
 
-    <h1>🎮 Rock Paper Scissors</h1>
+  <!-- Main Container -->
+  <main>
+    <header>
+      <div>
+        <h1>IoT Waste Network</h1>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Sub-GHz Node Telemetry & Automated Logistics</p>
+      </div>
+      <div class="status-pill">
+        <div class="pulse-dot"></div>
+        <span>MESH ACTIVE</span>
+      </div>
+    </header>
 
-    <p>Choose your move and play against the computer.</p>
-
-    <div class="scoreboard">
-
-        <div class="score">
-            <h2>You</h2>
-            <span id="playerScore">0</span>
+    <!-- Top Key Metrics -->
+    <div class="stats-grid">
+      <div class="glass stat-card">
+        <div class="stat-title">Monitored Nodes</div>
+        <div class="stat-value-box">
+          <div class="stat-value" id="val-total">0</div>
+          <i class="fa-solid fa-network-wired stat-icon" style="color: var(--accent-cyan);"></i>
         </div>
+      </div>
 
-        <div class="score">
-            <h2>Computer</h2>
-            <span id="computerScore">0</span>
+      <div class="glass stat-card">
+        <div class="stat-title">Critical Overfills (>80%)</div>
+        <div class="stat-value-box">
+          <div class="stat-value" id="val-critical" style="color: var(--accent-red);">0</div>
+          <i class="fa-solid fa-triangle-exclamation stat-icon" style="color: var(--accent-red);"></i>
         </div>
+      </div>
 
+      <div class="glass stat-card">
+        <div class="stat-title">Average Capacity</div>
+        <div class="stat-value-box">
+          <div class="stat-value" id="val-avg">0%</div>
+          <i class="fa-solid fa-chart-line stat-icon" style="color: var(--accent-amber);"></i>
+        </div>
+      </div>
+
+      <div class="glass stat-card">
+        <div class="stat-title">Efficiency Score</div>
+        <div class="stat-value-box">
+          <div class="stat-value" style="color: var(--accent-green);">94.2%</div>
+          <i class="fa-solid fa-leaf stat-icon" style="color: var(--accent-green);"></i>
+        </div>
+      </div>
     </div>
 
-    <div class="choices">
+    <!-- Charts & Terminal Grid -->
+    <div class="dashboard-layout">
+      <!-- Main Chart -->
+      <div class="glass chart-box">
+        <h3 style="font-size: 1rem; margin-bottom: 1rem; color: var(--text-primary);">Network Fill Stream (Tons)</h3>
+        <div style="height: 240px; position: relative;">
+          <canvas id="telemetryChart"></canvas>
+        </div>
+      </div>
 
-        <button class="choice" data-choice="rock">
-            ✊
-            <p>Rock</p>
-        </button>
-
-        <button class="choice" data-choice="paper">
-            ✋
-            <p>Paper</p>
-        </button>
-
-        <button class="choice" data-choice="scissors">
-            ✌️
-            <p>Scissors</p>
-        </button>
-
+      <!-- Real-time Console Log -->
+      <div class="glass terminal-box">
+        <div class="terminal-header">
+          <span><i class="fa-solid fa-terminal"></i> Telemetry Stream</span>
+          <span style="font-size: 0.7rem; color: var(--accent-cyan);">Live MQTT</span>
+        </div>
+        <div class="terminal-body" id="terminal-log">
+          <!-- Real-time logs append here -->
+        </div>
+      </div>
     </div>
 
-    <div class="result">
+    <!-- Bin List Grid -->
+    <section>
+      <div class="grid-header">
+        <h3 style="font-size: 1.1rem; font-weight: 600;">Node Matrix</h3>
+        <select class="filter-select" id="bin-filter">
+          <option value="all">Filter: All Nodes</option>
+          <option value="critical">Alerts Only (>80%)</option>
+          <option value="organic">Organic Type</option>
+          <option value="recyclable">Recyclable Type</option>
+          <option value="general">General Type</option>
+        </select>
+      </div>
 
-        <h2 id="message">
-            Make Your Choice
-        </h2>
+      <div class="bins-container" id="bins-grid"></div>
+    </section>
+  </main>
 
-        <p>
-
-            You :
-            <span id="userChoice">❔</span>
-
-            &nbsp;&nbsp;&nbsp;
-
-            Computer :
-            <span id="computerChoice">❔</span>
-
-        </p>
-
+  <!-- Modal -->
+  <div class="modal-overlay" id="dispatch-modal">
+    <div class="glass modal-box">
+      <i class="fa-solid fa-truck-fast" style="font-size: 2rem; color: var(--accent-cyan); margin-bottom: 1rem;"></i>
+      <h3 style="margin-bottom: 0.5rem;">Automated Dispatch</h3>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;" id="modal-desc"></p>
+      <div style="display: flex; gap: 0.75rem; justify-content: center;">
+        <button class="action-btn" style="background: transparent;" onclick="closeModal()">Abort</button>
+        <button class="action-btn" onclick="confirmDispatch()">Deploy Truck</button>
+      </div>
     </div>
+  </div>
 
-    <button id="reset">
-        Reset Game
-    </button>
+  <script>
+    // Initial Datasets
+    let bins = [
+      { id: 'NODE-081', zone: 'Sector A-1', type: 'organic', level: 42, time: 'Now' },
+      { id: 'NODE-082', zone: 'Sector C-4', type: 'recyclable', level: 89, time: 'Now' },
+      { id: 'NODE-083', zone: 'Central Hub', type: 'general', level: 94, time: 'Now' },
+      { id: 'NODE-084', zone: 'Sector B-2', type: 'organic', level: 18, time: 'Now' },
+      { id: 'NODE-085', zone: 'Tech Hub', type: 'recyclable', level: 82, time: 'Now' },
+      { id: 'NODE-086', zone: 'Plaza South', type: 'general', level: 61, time: 'Now' }
+    ];
 
-</div>
+    let activeBinId = null;
 
-<script src="script.js"></script>
+    // References
+    const binsGrid = document.getElementById('bins-grid');
+    const filterSelect = document.getElementById('bin-filter');
+    const terminalLog = document.getElementById('terminal-log');
 
+    // UI Render
+    function getColor(lvl) {
+      if (lvl >= 80) return 'var(--accent-red)';
+      if (lvl >= 50) return 'var(--accent-amber)';
+      return 'var(--accent-cyan)';
+    }
+
+    function renderBins() {
+      const filter = filterSelect.value;
+      binsGrid.innerHTML = '';
+
+      const filtered = bins.filter(b => {
+        if (filter === 'critical') return b.level >= 80;
+        if (filter !== 'all') return b.type === filter;
+        return true;
+      });
+
+      filtered.forEach(b => {
+        const color = getColor(b.level);
+        const html = `
+          <div class="glass bin-card">
+            <div class="bin-top">
+              <span class="bin-id">${b.id}</span>
+              <span class="bin-tag">${b.type}</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">
+              <i class="fa-solid fa-location-crosshairs"></i> ${b.zone}
+            </div>
+            <div style="margin-top: 0.8rem;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-family: 'JetBrains Mono';">
+                <span>Fill Level</span>
+                <span style="color: ${color}; font-weight: 600;">${b.level}%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: ${b.level}%; background-color: ${color};"></div>
+              </div>
+            </div>
+            <div class="bin-bottom">
+              <span>Ping: ${b.time}</span>
+              <button class="action-btn" ${b.level < 50 ? 'disabled' : ''} onclick="openModal('${b.id}')">
+                ${b.level >= 80 ? 'Dispatch' : 'Schedule'}
+              </button>
+            </div>
+          </div>
+        `;
+        binsGrid.insertAdjacentHTML('beforeend', html);
+      });
+
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById('val-total').innerText = bins.length;
+      const criticals = bins.filter(b => b.level >= 80).length;
+      document.getElementById('val-critical').innerText = criticals;
+      const avg = Math.round(bins.reduce((acc, b) => acc + b.level, 0) / bins.length);
+      document.getElementById('val-avg').innerText = `${avg}%`;
+    }
+
+    // Append Realtime Log Line
+    function addLog(msg, type = 'normal') {
+      const time = new Date().toLocaleTimeString([], { hour12: false });
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      let typeClass = '';
+      if (type === 'warn') typeClass = 'log-warn';
+      if (type === 'danger') typeClass = 'log-danger';
+
+      line.innerHTML = `<span class="log-time">[${time}]</span> <span class="${typeClass}">${msg}</span>`;
+      terminalLog.appendChild(line);
+      terminalLog.scrollTop = terminalLog.scrollHeight;
+    }
+
+    // Telemetry Simulation Loop
+    function startTelemetrySimulation() {
+      setInterval(() => {
+        const idx = Math.floor(Math.random() * bins.length);
+        const bin = bins[idx];
+        const diff = Math.floor(Math.random() * 5) - 1; // Slight random increase
+        bin.level = Math.min(100, Math.max(0, bin.level + diff));
+        bin.time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+        if (diff > 0) {
+          if (bin.level >= 80) {
+            addLog(`CRITICAL: ${bin.id} overflow threshold hit (${bin.level}%)`, 'danger');
+          } else {
+            addLog(`TELEMETRY: ${bin.id} ping update: ${bin.level}% capacity.`);
+          }
+        }
+        renderBins();
+      }, 2500);
+    }
+
+    // Modal Logistics
+    function openModal(id) {
+      activeBinId = id;
+      document.getElementById('modal-desc').innerText = `Reroute nearest Autonomous Unit to ${id}?`;
+      document.getElementById('dispatch-modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('dispatch-modal').style.display = 'none';
+      activeBinId = null;
+    }
+
+    function confirmDispatch() {
+      if (activeBinId) {
+        const bin = bins.find(b => b.id === activeBinId);
+        if (bin) {
+          bin.level = 0;
+          bin.time = 'Reset';
+          addLog(`DISPATCH: Collection vehicle routed to ${bin.id}. Bin cleared.`, 'warn');
+        }
+      }
+      closeModal();
+      renderBins();
+    }
+
+    // Chart.js Configuration
+    function initChart() {
+      const ctx = document.getElementById('telemetryChart').getContext('2d');
+      
+      const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+      gradient.addColorStop(0, 'rgba(0, 242, 254, 0.3)');
+      gradient.addColorStop(1, 'rgba(0, 242, 254, 0)');
+
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'],
+          datasets: [{
+            label: 'Collection Tonnage',
+            data: [4.2, 3.1, 7.8, 12.4, 9.1, 14.2, 8.5],
+            borderColor: '#00f2fe',
+            borderWidth: 2,
+            backgroundColor: gradient,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#00f2fe'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              ticks: { color: '#64748b', font: { family: 'JetBrains Mono' } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#64748b', font: { family: 'JetBrains Mono' } }
+            }
+          }
+        }
+      });
+    }
+
+    // Init App
+    window.onload = () => {
+      filterSelect.addEventListener('change', renderBins);
+      renderBins();
+      initChart();
+      addLog('SYSTEM: Mesh Network Nodes Connected.');
+      addLog('MQTT: Listening on topic /sensor/bins/...');
+      startTelemetrySimulation();
+    };
+  </script>
 </body>
-
 </html>
