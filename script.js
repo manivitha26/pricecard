@@ -1,97 +1,223 @@
-function calculateBMI() {
+const galleryItems =
+    document.querySelectorAll(".gallery-item");
 
-    const weight = parseFloat(
-        document.getElementById("weight").value
-    );
+const filterButtons =
+    document.querySelectorAll(".filter-btn");
 
-    const height = parseFloat(
-        document.getElementById("height").value
-    );
+const lightbox =
+    document.getElementById("lightbox");
 
-    const error = document.getElementById("error");
+const lightboxImage =
+    document.getElementById("lightboxImage");
 
-    const result = document.getElementById("result");
+const lightboxTitle =
+    document.getElementById("lightboxTitle");
 
-    const bmiValue = document.getElementById("bmiValue");
+const lightboxCategory =
+    document.getElementById("lightboxCategory");
 
-    const bmiCategory =
-        document.getElementById("bmiCategory");
+const closeBtn =
+    document.getElementById("closeBtn");
+
+const prevBtn =
+    document.getElementById("prevBtn");
+
+const nextBtn =
+    document.getElementById("nextBtn");
 
 
-    // Clear previous error
-    error.textContent = "";
+let currentIndex = 0;
 
 
-    // Validate input
-    if (
-        isNaN(weight) ||
-        isNaN(height) ||
-        weight <= 0 ||
-        height <= 0
-    ) {
+/* Store gallery data */
 
-        result.classList.add("hidden");
+const images = Array.from(galleryItems).map(item => {
 
-        error.textContent =
-            "Please enter valid height and weight.";
+    return {
+        src: item.querySelector("img").src,
 
+        title:
+            item.querySelector(".overlay h3").textContent,
+
+        category:
+            item.dataset.category
+    };
+
+});
+
+
+/* Open Lightbox */
+
+galleryItems.forEach((item, index) => {
+
+    item.addEventListener("click", () => {
+
+        currentIndex = index;
+
+        showImage(currentIndex);
+
+        lightbox.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+    });
+
+});
+
+
+/* Display Image */
+
+function showImage(index) {
+
+    const image = images[index];
+
+    lightboxImage.src = image.src;
+
+    lightboxTitle.textContent = image.title;
+
+    lightboxCategory.textContent =
+        image.category.toUpperCase();
+
+}
+
+
+/* Close Lightbox */
+
+function closeLightbox() {
+
+    lightbox.classList.remove("active");
+
+    document.body.style.overflow = "auto";
+
+}
+
+closeBtn.addEventListener(
+    "click",
+    closeLightbox
+);
+
+
+/* Next Image */
+
+function nextImage() {
+
+    currentIndex++;
+
+    if (currentIndex >= images.length) {
+        currentIndex = 0;
+    }
+
+    showImage(currentIndex);
+
+}
+
+nextBtn.addEventListener(
+    "click",
+    nextImage
+);
+
+
+/* Previous Image */
+
+function previousImage() {
+
+    currentIndex--;
+
+    if (currentIndex < 0) {
+        currentIndex = images.length - 1;
+    }
+
+    showImage(currentIndex);
+
+}
+
+prevBtn.addEventListener(
+    "click",
+    previousImage
+);
+
+
+/* Close when clicking outside image */
+
+lightbox.addEventListener("click", (event) => {
+
+    if (event.target === lightbox) {
+
+        closeLightbox();
+
+    }
+
+});
+
+
+/* Keyboard Controls */
+
+document.addEventListener("keydown", (event) => {
+
+    if (!lightbox.classList.contains("active")) {
         return;
     }
 
+    if (event.key === "Escape") {
 
-    // Convert height from cm to meters
-    const heightInMeters = height / 100;
+        closeLightbox();
 
-
-    // Calculate BMI
-    const bmi =
-        weight /
-        (heightInMeters * heightInMeters);
-
-
-    // Display BMI
-    bmiValue.textContent =
-        bmi.toFixed(1);
-
-
-    // Determine category
-    let category = "";
-
-    if (bmi < 18.5) {
-
-        category = "Underweight";
-
-    } else if (bmi < 25) {
-
-        category = "Normal Weight";
-
-    } else if (bmi < 30) {
-
-        category = "Overweight";
-
-    } else {
-
-        category = "Obese";
     }
 
+    if (event.key === "ArrowRight") {
 
-    bmiCategory.textContent = category;
+        nextImage();
 
-    result.classList.remove("hidden");
-}
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        previousImage();
+
+    }
+
+});
 
 
-function resetCalculator() {
+/* Filtering */
 
-    document.getElementById("weight").value = "";
+filterButtons.forEach(button => {
 
-    document.getElementById("height").value = "";
+    button.addEventListener("click", () => {
 
-    document.getElementById("bmiValue").textContent = "0";
+        /* Remove active class */
 
-    document.getElementById("bmiCategory").textContent = "-";
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
 
-    document.getElementById("result").classList.add("hidden");
+        button.classList.add("active");
 
-    document.getElementById("error").textContent = "";
-}
+
+        const filter =
+            button.dataset.filter;
+
+
+        galleryItems.forEach(item => {
+
+            const category =
+                item.dataset.category;
+
+            if (
+                filter === "all" ||
+                category === filter
+            ) {
+
+                item.style.display = "block";
+
+            } else {
+
+                item.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
