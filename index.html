@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Color Palette Generator</title>
+
+    <title>BMI Calculator</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -11,64 +13,74 @@
 
     <div class="container">
 
-        <header>
-            <h1>🎨 Color Palette Generator</h1>
-            <p>Create beautiful color combinations instantly</p>
-        </header>
+        <div class="card">
 
-        <div class="palette" id="palette">
-
-            <div class="color-card">
-                <div class="color-box" id="color1"></div>
-                <div class="color-info">
-                    <span id="hex1">#FFFFFF</span>
-                    <button onclick="copyColor('hex1')">📋</button>
-                </div>
+            <div class="header">
+                <div class="icon">⚖️</div>
+                <h1>BMI Calculator</h1>
+                <p>Calculate your Body Mass Index</p>
             </div>
 
-            <div class="color-card">
-                <div class="color-box" id="color2"></div>
-                <div class="color-info">
-                    <span id="hex2">#FFFFFF</span>
-                    <button onclick="copyColor('hex2')">📋</button>
-                </div>
+            <div class="form-group">
+                <label for="weight">Weight (kg)</label>
+                <input
+                    type="number"
+                    id="weight"
+                    placeholder="Enter your weight"
+                    min="1"
+                >
             </div>
 
-            <div class="color-card">
-                <div class="color-box" id="color3"></div>
-                <div class="color-info">
-                    <span id="hex3">#FFFFFF</span>
-                    <button onclick="copyColor('hex3')">📋</button>
-                </div>
+            <div class="form-group">
+                <label for="height">Height (cm)</label>
+                <input
+                    type="number"
+                    id="height"
+                    placeholder="Enter your height"
+                    min="1"
+                >
             </div>
 
-            <div class="color-card">
-                <div class="color-box" id="color4"></div>
-                <div class="color-info">
-                    <span id="hex4">#FFFFFF</span>
-                    <button onclick="copyColor('hex4')">📋</button>
-                </div>
+            <div class="buttons">
+
+                <button
+                    class="calculate-btn"
+                    onclick="calculateBMI()"
+                >
+                    Calculate BMI
+                </button>
+
+                <button
+                    class="reset-btn"
+                    onclick="resetCalculator()"
+                >
+                    Reset
+                </button>
+
             </div>
 
-            <div class="color-card">
-                <div class="color-box" id="color5"></div>
-                <div class="color-info">
-                    <span id="hex5">#FFFFFF</span>
-                    <button onclick="copyColor('hex5')">📋</button>
+            <div id="result" class="result hidden">
+
+                <p>Your BMI</p>
+
+                <h2 id="bmiValue">0</h2>
+
+                <h3 id="bmiCategory">-</h3>
+
+                <div class="scale">
+
+                    <span>Underweight</span>
+                    <span>Normal</span>
+                    <span>Overweight</span>
+                    <span>Obese</span>
+
                 </div>
+
             </div>
+
+            <div id="error" class="error"></div>
 
         </div>
-
-        <div class="controls">
-            <button class="generate-btn" onclick="generatePalette()">
-                🔄 Generate Palette
-            </button>
-        </div>
-
-        <p class="hint">Click the 📋 button to copy a color code</p>
-
-        <div id="message"></div>
 
     </div>
 
