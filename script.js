@@ -1,107 +1,41 @@
-// Get Elements
-const choices = document.querySelectorAll(".choice");
+function generateColor() {
+    const letters = "0123456789ABCDEF";
+    let color = "#";
 
-const playerScore = document.getElementById("playerScore");
-const computerScore = document.getElementById("computerScore");
+    for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+    }
 
-const userChoice = document.getElementById("userChoice");
-const computerChoice = document.getElementById("computerChoice");
-
-const message = document.getElementById("message");
-
-const resetBtn = document.getElementById("reset");
-
-// Scores
-let player = 0;
-let computer = 0;
-
-// Emoji Map
-const emoji = {
-    rock: "✊",
-    paper: "✋",
-    scissors: "✌️"
-};
-
-// Computer Choice
-function getComputerChoice() {
-
-    const options = ["rock", "paper", "scissors"];
-
-    const random = Math.floor(Math.random() * options.length);
-
-    return options[random];
+    return color;
 }
 
-// Play Game
-choices.forEach(button => {
+function generatePalette() {
 
-    button.addEventListener("click", () => {
+    for (let i = 1; i <= 5; i++) {
 
-        const playerMove = button.dataset.choice;
+        const color = generateColor();
 
-        const computerMove = getComputerChoice();
+        document.getElementById(`color${i}`).style.backgroundColor = color;
+        document.getElementById(`hex${i}`).textContent = color;
+    }
 
-        userChoice.textContent = emoji[playerMove];
-        computerChoice.textContent = emoji[computerMove];
+    document.getElementById("message").textContent =
+        "✨ New palette generated!";
+}
 
-        if (playerMove === computerMove) {
+function copyColor(id) {
 
-            message.textContent = "🤝 It's a Draw!";
+    const color = document.getElementById(id).textContent;
 
-            message.style.color = "#f59e0b";
+    navigator.clipboard.writeText(color);
 
-        }
+    document.getElementById("message").textContent =
+        `${color} copied to clipboard!`;
 
-        else if (
+    setTimeout(() => {
+        document.getElementById("message").textContent = "";
+    }, 2000);
+}
 
-            (playerMove === "rock" && computerMove === "scissors") ||
-
-            (playerMove === "paper" && computerMove === "rock") ||
-
-            (playerMove === "scissors" && computerMove === "paper")
-
-        ) {
-
-            player++;
-
-            playerScore.textContent = player;
-
-            message.textContent = "🎉 You Win!";
-
-            message.style.color = "#16a34a";
-
-        }
-
-        else {
-
-            computer++;
-
-            computerScore.textContent = computer;
-
-            message.textContent = "😢 Computer Wins!";
-
-            message.style.color = "#dc2626";
-
-        }
-
-    });
-
-});
-
-// Reset Game
-resetBtn.addEventListener("click", () => {
-
-    player = 0;
-    computer = 0;
-
-    playerScore.textContent = 0;
-    computerScore.textContent = 0;
-
-    userChoice.textContent = "❔";
-    computerChoice.textContent = "❔";
-
-    message.textContent = "Make Your Choice";
-
-    message.style.color = "#222";
-
-});
+// Generate palette when page loads
+generatePalette();
