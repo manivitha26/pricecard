@@ -3,192 +3,268 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Image Gallery</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <link rel="stylesheet" href="style.css">
+    <title>Pricing Plans</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
 </head>
 
 <body>
 
     <!-- Header -->
 
-    <header class="header">
+    <header class="hero">
 
-        <div class="header-content">
+        <p class="small-title">
+            SIMPLE • TRANSPARENT • FLEXIBLE
+        </p>
 
-            <p class="subtitle">EXPLORE • DISCOVER • INSPIRE</p>
+        <h1>
+            Choose Your Perfect Plan
+        </h1>
 
-            <h1>Image Gallery</h1>
+        <p class="hero-text">
+            Select a plan that fits your needs and
+            start building something amazing.
+        </p>
 
-            <p class="description">
-                A collection of beautiful moments captured through photography.
-            </p>
+
+        <!-- Pricing Toggle -->
+
+        <div class="toggle-container">
+
+            <span>Monthly</span>
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="billingToggle"
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+            <span>
+                Yearly
+                <small>Save 20%</small>
+            </span>
 
         </div>
 
     </header>
 
 
-    <!-- Filter Buttons -->
+    <!-- Pricing Cards -->
 
-    <section class="filter-section">
-
-        <button class="filter-btn active" data-filter="all">
-            All
-        </button>
-
-        <button class="filter-btn" data-filter="nature">
-            Nature
-        </button>
-
-        <button class="filter-btn" data-filter="city">
-            City
-        </button>
-
-        <button class="filter-btn" data-filter="travel">
-            Travel
-        </button>
-
-    </section>
+    <main class="pricing-container">
 
 
-    <!-- Gallery -->
+        <!-- Basic Plan -->
 
-    <main class="gallery" id="gallery">
+        <div class="pricing-card">
 
-        <div class="gallery-item"
-             data-category="nature"
-             data-index="0">
+            <div class="plan-header">
 
-            <img
-                src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80"
-                alt="Beautiful mountain landscape"
+                <h2>Basic</h2>
+
+                <p>
+                    Perfect for individuals
+                    getting started.
+                </p>
+
+            </div>
+
+
+            <div class="price">
+
+                <span class="currency">$</span>
+
+                <span
+                    class="amount"
+                    data-monthly="9"
+                    data-yearly="7"
+                >
+                    9
+                </span>
+
+                <span class="period">
+                    /month
+                </span>
+
+            </div>
+
+
+            <button
+                class="choose-btn"
+                onclick="selectPlan('Basic')"
             >
+                Get Started
+            </button>
 
-            <div class="overlay">
-                <h3>Mountain Escape</h3>
-                <p>Nature</p>
+
+            <div class="features">
+
+                <h3>What's included</h3>
+
+                <p>✓ 5 Projects</p>
+
+                <p>✓ 10 GB Storage</p>
+
+                <p>✓ Basic Analytics</p>
+
+                <p>✓ Email Support</p>
+
+                <p class="disabled">
+                    ✕ Advanced Analytics
+                </p>
+
+                <p class="disabled">
+                    ✕ Priority Support
+                </p>
+
             </div>
 
         </div>
 
 
-        <div class="gallery-item"
-             data-category="nature"
-             data-index="1">
+        <!-- Pro Plan -->
 
-            <img
-                src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"
-                alt="Forest"
+        <div class="pricing-card popular">
+
+            <div class="popular-badge">
+                MOST POPULAR
+            </div>
+
+
+            <div class="plan-header">
+
+                <h2>Pro</h2>
+
+                <p>
+                    Best for growing businesses
+                    and professionals.
+                </p>
+
+            </div>
+
+
+            <div class="price">
+
+                <span class="currency">$</span>
+
+                <span
+                    class="amount"
+                    data-monthly="19"
+                    data-yearly="15"
+                >
+                    19
+                </span>
+
+                <span class="period">
+                    /month
+                </span>
+
+            </div>
+
+
+            <button
+                class="choose-btn primary"
+                onclick="selectPlan('Pro')"
             >
+                Start Free Trial
+            </button>
 
-            <div class="overlay">
-                <h3>Forest Dreams</h3>
-                <p>Nature</p>
+
+            <div class="features">
+
+                <h3>What's included</h3>
+
+                <p>✓ Unlimited Projects</p>
+
+                <p>✓ 100 GB Storage</p>
+
+                <p>✓ Advanced Analytics</p>
+
+                <p>✓ Priority Email Support</p>
+
+                <p>✓ Team Collaboration</p>
+
+                <p>✓ Custom Integrations</p>
+
             </div>
 
         </div>
 
 
-        <div class="gallery-item"
-             data-category="city"
-             data-index="2">
+        <!-- Premium Plan -->
 
-            <img
-                src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80"
-                alt="City skyline"
-            >
+        <div class="pricing-card">
 
-            <div class="overlay">
-                <h3>City Lights</h3>
-                <p>City</p>
+            <div class="plan-header">
+
+                <h2>Premium</h2>
+
+                <p>
+                    Advanced tools for
+                    large-scale teams.
+                </p>
+
             </div>
 
-        </div>
 
+            <div class="price">
 
-        <div class="gallery-item"
-             data-category="city"
-             data-index="3">
+                <span class="currency">$</span>
 
-            <img
-                src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=900&q=80"
-                alt="Urban street"
-            >
+                <span
+                    class="amount"
+                    data-monthly="39"
+                    data-yearly="31"
+                >
+                    39
+                </span>
 
-            <div class="overlay">
-                <h3>Urban Life</h3>
-                <p>City</p>
+                <span class="period">
+                    /month
+                </span>
+
             </div>
 
-        </div>
 
-
-        <div class="gallery-item"
-             data-category="travel"
-             data-index="4">
-
-            <img
-                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
-                alt="Beach travel"
+            <button
+                class="choose-btn"
+                onclick="selectPlan('Premium')"
             >
-
-            <div class="overlay">
-                <h3>Ocean Journey</h3>
-                <p>Travel</p>
-            </div>
-
-        </div>
+                Choose Premium
+            </button>
 
 
-        <div class="gallery-item"
-             data-category="travel"
-             data-index="5">
+            <div class="features">
 
-            <img
-                src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80"
-                alt="Travel destination"
-            >
+                <h3>What's included</h3>
 
-            <div class="overlay">
-                <h3>Adventure</h3>
-                <p>Travel</p>
-            </div>
+                <p>✓ Unlimited Projects</p>
 
-        </div>
+                <p>✓ 1 TB Storage</p>
 
+                <p>✓ Advanced Analytics</p>
 
-        <div class="gallery-item"
-             data-category="nature"
-             data-index="6">
+                <p>✓ 24/7 Priority Support</p>
 
-            <img
-                src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80"
-                alt="Lake and mountains"
-            >
+                <p>✓ Team Collaboration</p>
 
-            <div class="overlay">
-                <h3>Peaceful Lake</h3>
-                <p>Nature</p>
-            </div>
+                <p>✓ Enterprise Integrations</p>
 
-        </div>
-
-
-        <div class="gallery-item"
-             data-category="travel"
-             data-index="7">
-
-            <img
-                src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80"
-                alt="Travel landscape"
-            >
-
-            <div class="overlay">
-                <h3>Wanderlust</h3>
-                <p>Travel</p>
             </div>
 
         </div>
@@ -196,43 +272,21 @@
     </main>
 
 
-    <!-- Lightbox -->
+    <!-- Message -->
 
-    <div class="lightbox" id="lightbox">
+    <div
+        id="message"
+        class="message"
+    ></div>
 
-        <button class="close-btn" id="closeBtn">
-            &times;
-        </button>
 
-        <button class="nav-btn prev-btn" id="prevBtn">
-            &#10094;
-        </button>
-
-        <div class="lightbox-content">
-
-            <img id="lightboxImage" src="" alt="Preview">
-
-            <div class="caption">
-
-                <h2 id="lightboxTitle"></h2>
-
-                <p id="lightboxCategory"></p>
-
-            </div>
-
-        </div>
-
-        <button class="nav-btn next-btn" id="nextBtn">
-            &#10095;
-        </button>
-
-    </div>
-
+    <!-- Footer -->
 
     <footer>
 
         <p>
-            © 2026 Image Gallery • Built with HTML, CSS & JavaScript
+            © 2026 Pricing Plans.
+            All rights reserved.
         </p>
 
     </footer>

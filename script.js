@@ -1,223 +1,76 @@
-const galleryItems =
-    document.querySelectorAll(".gallery-item");
+const billingToggle =
+    document.getElementById("billingToggle");
 
-const filterButtons =
-    document.querySelectorAll(".filter-btn");
+const prices =
+    document.querySelectorAll(".amount");
 
-const lightbox =
-    document.getElementById("lightbox");
+const periods =
+    document.querySelectorAll(".period");
 
-const lightboxImage =
-    document.getElementById("lightboxImage");
+const message =
+    document.getElementById("message");
 
-const lightboxTitle =
-    document.getElementById("lightboxTitle");
 
-const lightboxCategory =
-    document.getElementById("lightboxCategory");
+/* Monthly / Yearly Toggle */
 
-const closeBtn =
-    document.getElementById("closeBtn");
+billingToggle.addEventListener(
+    "change",
+    function () {
 
-const prevBtn =
-    document.getElementById("prevBtn");
+        const yearly = this.checked;
 
-const nextBtn =
-    document.getElementById("nextBtn");
 
+        prices.forEach(price => {
 
-let currentIndex = 0;
+            if (yearly) {
 
-
-/* Store gallery data */
-
-const images = Array.from(galleryItems).map(item => {
-
-    return {
-        src: item.querySelector("img").src,
-
-        title:
-            item.querySelector(".overlay h3").textContent,
-
-        category:
-            item.dataset.category
-    };
-
-});
-
-
-/* Open Lightbox */
-
-galleryItems.forEach((item, index) => {
-
-    item.addEventListener("click", () => {
-
-        currentIndex = index;
-
-        showImage(currentIndex);
-
-        lightbox.classList.add("active");
-
-        document.body.style.overflow = "hidden";
-
-    });
-
-});
-
-
-/* Display Image */
-
-function showImage(index) {
-
-    const image = images[index];
-
-    lightboxImage.src = image.src;
-
-    lightboxTitle.textContent = image.title;
-
-    lightboxCategory.textContent =
-        image.category.toUpperCase();
-
-}
-
-
-/* Close Lightbox */
-
-function closeLightbox() {
-
-    lightbox.classList.remove("active");
-
-    document.body.style.overflow = "auto";
-
-}
-
-closeBtn.addEventListener(
-    "click",
-    closeLightbox
-);
-
-
-/* Next Image */
-
-function nextImage() {
-
-    currentIndex++;
-
-    if (currentIndex >= images.length) {
-        currentIndex = 0;
-    }
-
-    showImage(currentIndex);
-
-}
-
-nextBtn.addEventListener(
-    "click",
-    nextImage
-);
-
-
-/* Previous Image */
-
-function previousImage() {
-
-    currentIndex--;
-
-    if (currentIndex < 0) {
-        currentIndex = images.length - 1;
-    }
-
-    showImage(currentIndex);
-
-}
-
-prevBtn.addEventListener(
-    "click",
-    previousImage
-);
-
-
-/* Close when clicking outside image */
-
-lightbox.addEventListener("click", (event) => {
-
-    if (event.target === lightbox) {
-
-        closeLightbox();
-
-    }
-
-});
-
-
-/* Keyboard Controls */
-
-document.addEventListener("keydown", (event) => {
-
-    if (!lightbox.classList.contains("active")) {
-        return;
-    }
-
-    if (event.key === "Escape") {
-
-        closeLightbox();
-
-    }
-
-    if (event.key === "ArrowRight") {
-
-        nextImage();
-
-    }
-
-    if (event.key === "ArrowLeft") {
-
-        previousImage();
-
-    }
-
-});
-
-
-/* Filtering */
-
-filterButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        /* Remove active class */
-
-        filterButtons.forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-
-        const filter =
-            button.dataset.filter;
-
-
-        galleryItems.forEach(item => {
-
-            const category =
-                item.dataset.category;
-
-            if (
-                filter === "all" ||
-                category === filter
-            ) {
-
-                item.style.display = "block";
+                price.textContent =
+                    price.dataset.yearly;
 
             } else {
 
-                item.style.display = "none";
+                price.textContent =
+                    price.dataset.monthly;
 
             }
 
         });
 
-    });
 
-});
+        periods.forEach(period => {
+
+            if (yearly) {
+
+                period.textContent =
+                    "/month";
+
+            } else {
+
+                period.textContent =
+                    "/month";
+
+            }
+
+        });
+
+    }
+);
+
+
+/* Plan Selection */
+
+function selectPlan(plan) {
+
+    message.textContent =
+        `You selected the ${plan} plan!`;
+
+    message.classList.add("show");
+
+
+    setTimeout(() => {
+
+        message.classList.remove("show");
+
+    }, 3000);
+
+}
